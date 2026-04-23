@@ -283,7 +283,7 @@ pub fn action(uses: &str) -> Action {
 }
 
 pub fn checkout() -> Step {
-    action("actions/checkout@v3").into()
+    action("actions/checkout@v6").into()
 }
 
 impl From<Action> for Step {
