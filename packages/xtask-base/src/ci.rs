@@ -305,12 +305,13 @@ impl Tasks {
                 cmd("cargo", ["build", "--all-targets"]),
                 cmd("cargo", ["doc"]),
             ]
+            .into_iter()
         };
 
         if let Some(dir) = workspace_dir {
-            tests().map(|run| self.add_run(run.dir(dir)));
+            tests().for_each(|run| self.add_run(run.dir(dir)));
         } else {
-            tests().map(|run| self.add_run(run));
+            tests().for_each(|run| self.add_run(run));
         }
 
         self
